@@ -27,7 +27,7 @@ fn priorite_par_defaut() -> u8 {
     3
 }
 
-#[derive(Debug, Clone, Serialize, sqlx::FromRow)]
+#[derive(Debug, Clone, Serialize, Deserialize, sqlx::FromRow)]
 struct TacheDto {
     id: i64,
     titre: String,
