@@ -10,7 +10,11 @@ use clap::{Parser, Subcommand};
 use taskrs_core::GestionnaireTaches;
 
 #[derive(Parser)]
-#[command(name = "taskrs", version, about = "Gestionnaire de tâches en ligne de commande")]
+#[command(
+    name = "taskrs",
+    version,
+    about = "Gestionnaire de tâches en ligne de commande"
+)]
 struct Cli {
     #[command(subcommand)]
     commande: Commande,
@@ -46,10 +50,7 @@ fn main() {
 
     match cli.commande {
         Commande::Ajouter { titre, priorite } => match gestionnaire.ajouter(&titre, priorite) {
-            Ok(id) => println!(
-                "Tâche #{} ajoutée : {} (priorité {})",
-                id, titre, priorite
-            ),
+            Ok(id) => println!("Tâche #{} ajoutée : {} (priorité {})", id, titre, priorite),
             Err(e) => {
                 eprintln!("Erreur : {}", e);
                 std::process::exit(1);

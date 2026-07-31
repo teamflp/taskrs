@@ -59,9 +59,7 @@ impl IntoResponse for ErreurApi {
             ErreurApi::Validation(erreur) => {
                 (StatusCode::BAD_REQUEST, erreur.to_string()).into_response()
             }
-            ErreurApi::Introuvable => {
-                (StatusCode::NOT_FOUND, "Tâche introuvable").into_response()
-            }
+            ErreurApi::Introuvable => (StatusCode::NOT_FOUND, "Tâche introuvable").into_response(),
             ErreurApi::Bdd(erreur) => {
                 (StatusCode::INTERNAL_SERVER_ERROR, erreur.to_string()).into_response()
             }
