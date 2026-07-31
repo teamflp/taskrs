@@ -1,0 +1,19 @@
+[package]
+name = "taskrs-api"
+version = "0.1.0"
+edition = "2021"
+description = "API web (Axum) de taskrs, avec persistance sqlx/SQLite."
+license = "MIT"
+
+[dependencies]
+taskrs-core = { path = "../taskrs-core" }
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sqlx = { version = "0.9", features = ["runtime-tokio", "sqlite", "macros"] }
+thiserror = "2"
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"

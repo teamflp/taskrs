@@ -1,0 +1,3 @@
+[workspace]
+resolver = "2"
+members = ["taskrs-core", "taskrs-api", "taskrs-cli"]

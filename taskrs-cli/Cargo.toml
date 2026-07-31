@@ -1,0 +1,10 @@
+[package]
+name = "taskrs-cli"
+version = "0.1.0"
+edition = "2021"
+description = "Interface en ligne de commande (clap) pour taskrs-core."
+license = "MIT"
+
+[dependencies]
+taskrs-core = { path = "../taskrs-core" }
+clap = { version = "4", features = ["derive"] }
